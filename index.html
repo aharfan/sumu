@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sumaiya Sumu! ❤️</title>
+    <!-- Google Fonts for High-Quality Bengali Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;600;700;800&family=Orbitron:wght@500;700;900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #9d00ff;
+            --neon-gold: #ffd700;
+            --bg-dark: #030308;
+            --glass-bg: rgba(15, 15, 25, 0.7);
+            --glass-border: rgba(255, 0, 127, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anek Bangla', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Multi-color Matrix Canvas */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.75;
+        }
+
+        .cyber-vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(3, 3, 8, 0.88) 90%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.45;
+            animation: orbFloat 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            background: var(--neon-pink);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: var(--neon-cyan);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -6s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 80px) scale(1.2); }
+        }
+
+        /* Countdown Overlay */
+        #countdownOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030308;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .countdown-circle {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.03);
+            border: 2px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.2), inset 0 0 30px rgba(0, 243, 255, 0.1);
+        }
+
+        .countdown-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--neon-cyan);
+            border-right-color: var(--neon-pink);
+            animation: spinRing 1.5s linear infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .countdown-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.8));
+            animation: pulseNum 0.9s infinite alternate;
+        }
+
+        .countdown-text {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        @keyframes pulseNum {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Floating Interactive Balloons */
+        .balloon-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 500;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 70px;
+            height: 90px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            pointer-events: auto;
+            animation: floatUp 8s ease-in-out infinite;
+            box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 255, 255, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Main Container UI */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 850px;
+            margin: 50px auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, var(--neon-pink) 50%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
+            line-height: 1.3;
+        }
+
+        .sub-name {
+            display: inline-block;
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--neon-gold);
+            text-shadow: 0 0 15px var(--neon-gold), 0 0 30px var(--neon-pink);
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        /* Glass Note Card */
+        .note-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 0, 127, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin: 30px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            animation: lineScan 4s infinite linear;
+        }
+
+        @keyframes lineScan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .note-card p {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #f0f0f5;
+        }
+
+        .love-tag {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 2.5rem;
+            color: var(--neon-pink);
+            margin-top: 15px;
+            display: block;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* High Resolution Crisp Image Frame */
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 280px;
+            height: 360px;
+            border-radius: 18px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.5), 0 0 60px rgba(0, 243, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.8), 0 0 80px rgba(0, 243, 255, 0.6);
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Hacker Audio Terminal */
+        .hacker-terminal {
+            background: rgba(5, 12, 10, 0.92);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+        }
+
+        .terminal-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .terminal-dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-title {
+            font-family: 'Orbitron', monospace;
+            color: #00ff66;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+
+        .terminal-body {
+            font-family: monospace;
+            color: #00ff66;
+            font-size: 1rem;
+        }
+
+        .cyber-button-wrap { text-align: center; margin-top: 20px; }
+
+        .cyber-play-btn {
+            background: transparent;
+            color: #00ff66;
+            border: 2px solid #00ff66;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-play-btn:hover {
+            background: #00ff66;
+            color: #030308;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.8);
+            transform: scale(1.05);
+        }
+
+        .visualizer-container {
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 5px;
+            height: 40px;
+            margin-top: 20px;
+        }
+
+        .v-bar {
+            width: 6px;
+            background: #00ff66;
+            border-radius: 3px;
+            height: 10%;
+            box-shadow: 0 0 8px #00ff66;
+        }
+
+        .v-bar.active { animation: barJump 0.6s ease-in-out infinite alternate; }
+
+        @keyframes barJump {
+            0% { height: 15%; }
+            100% { height: 100%; }
+        }
+
+        #consoleLog {
+            margin-top: 15px;
+            color: #00ff66;
+            font-family: monospace;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="cyber-vignette"></div>
+
+    <!-- Matrix Code Rain -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Floating Balloons Layer -->
+    <div class="balloon-container" id="balloonContainer"></div>
+
+    <!-- 1-2-3 Countdown Overlay -->
+    <div id="countdownOverlay">
+        <div class="countdown-circle">
+            <div class="countdown-number" id="countdown">1</div>
+        </div>
+        <div class="countdown-text">INITIALIZING SYSTEM...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent">
+        <div class="glitch-wrapper">
+            <h1 class="main-title">
+                শুভ জন্মদিন!<br>
+                <span class="sub-name">Sumaiya Sumu</span> My Jan Pahki 
+            </h1>
+        </div>
+
+        <!-- Note Card -->
+        <div class="note-card">
+            <p>
+                আজকের এই বিশেষ এবং সুন্দর দিনে তোমার জন্য রইল হৃদয়ের গভীর থেকে একরাশ ভালোবাসা ও রক্তিম গোলাপের শুভেচ্ছা। 
+                তুমি আমার জীবনের সবথেকে মূল্যবান ও প্রিয় মানুষ। তোমার মুখের ওই সুন্দর হাসিটা যেন আজীবন এভাবে অমলিন থাকে। 
+                আল্লাহ তোমাকে সর্বদা সুস্থ রাখুক, খুশিতে রাখুক এবং তোমার সব স্বপ্ন পূরণ করুক! 🎂🎈✨
+            </p>
+            <span class="love-tag">My Love, My Bow Jan 💕</span>
+        </div>
+
+        <!-- High Resolution Photo Frame -->
+        <div class="photo-container">
+            <div class="photo-frame">
+                <div class="photo-inner">
+                    <img src="https://i.ibb.co/MyCr3qyy/file-0000000031288210adbeaae9835d4da4.png" alt="Sumaiya Sumu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Hacker Voice Note Player -->
+        <div class="hacker-terminal">
+            <div class="terminal-header-bar">
+                <div class="terminal-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="terminal-title">ENCRYPTED_VOICE_NOTE.AUDIO // SECURE_ACCESS</div>
+            </div>
+            
+            <div class="terminal-body">
+                <div>[SYSTEM]: ENCRYPTED VOICE MESSAGE DETECTED.</div>
+                <div id="consoleLog">> WAITING FOR USER DECRYPTION COMMAND...</div>
+            </div>
+
+            <div class="visualizer-container" id="visualizer">
+                <div class="v-bar active" style="animation-delay: 0.1s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.4s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.2s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.5s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.3s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.6s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.2s;"></div>
+                <div class="v-bar active" style="animation-delay: 0.4s;"></div>
+            </div>
+
+            <div class="cyber-button-wrap">
+                <button class="cyber-play-btn" id="playBtn" onclick="initiateHackerAudio()">
+                    [⚡ DECRYPT & PLAY VOICE NOTE ]
+                </button>
+            </div>
+
+            <!-- GitHub Root Directory URL relative linking -->
+            <audio id="secretAudio" src="voice-note.mp3" preload="auto"></audio>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain Canvas Effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const charSet = '01010101010101010101⚡✨💖0101010101010101';
+        const fontSize = 15;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+        const colors = ['#ff007f', '#00f3ff', '#9d00ff', '#00ff66', '#ffd700'];
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(3, 3, 8, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = charSet.charAt(Math.floor(Math.random() * charSet.length));
+                const charColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                ctx.fillStyle = charColor;
+                ctx.font = fontSize + 'px "Orbitron", monospace';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = charColor;
+
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // Countdown & Grand Confetti Celebration System
+        let count = 1;
+        const countElement = document.getElementById('countdown');
+        const overlay = document.getElementById('countdownOverlay');
+        const mainContent = document.getElementById('mainContent');
+
+        const countdownInterval = setInterval(() => {
+            count++;
+            if (count <= 3) {
+                countElement.innerText = count;
+            } else {
+                clearInterval(countdownInterval);
+                overlay.style.opacity = '0';
+                overlay.style.visibility = 'hidden';
+                mainContent.classList.add('show');
+                
+                // Trigger Grand Celebration Effects
+                triggerCelebration();
+                spawnBalloons();
+            }
+        }, 1100);
+
+        // Confetti Burst
+        function triggerCelebration() {
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            function frame() {
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff007f', '#00f3ff', '#ffd700', '#00ff66']
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff007f', '#00f3ff', '#ffd700', '#00ff66']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }
+            frame();
+
+            if (typeof confetti.shapeFromText === 'function') {
+                const cakeShape = confetti.shapeFromText({ text: '🎂' });
+                const giftShape = confetti.shapeFromText({ text: '🎉' });
+                const heartShape = confetti.shapeFromText({ text: '💖' });
+
+                confetti({
+                    shapes: [cakeShape, giftShape, heartShape],
+                    scalar: 2,
+                    particleCount: 25,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // Floating Balloons Creation & Burst Logic
+        const balloonColors = ['#ff007f', '#00f3ff', '#9d00ff', '#ffd700', '#00ff66'];
+        const balloonEmojis = ['🎂', '💖', '🎉', '✨', '🎈'];
+
+        function spawnBalloons() {
+            const container = document.getElementById('balloonContainer');
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    
+                    const randomColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                    const randomEmoji = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+                    
+                    balloon.style.backgroundColor = randomColor;
+                    balloon.style.left = Math.random() * 85 + 5 + '%';
+                    balloon.style.animationDuration = (6 + Math.random() * 5) + 's';
+                    balloon.innerText = randomEmoji;
+
+                    balloon.addEventListener('click', (e) => {
+                        popBalloon(e, balloon);
+                    });
+
+                    container.appendChild(balloon);
+
+                    setTimeout(() => {
+                        if(balloon.parentNode) balloon.remove();
+                    }, 11000);
+
+                }, i * 600);
+            }
+        }
+
+        // Pop Balloon Function with Confetti Blast
+        function popBalloon(e, balloon) {
+            const rect = balloon.getBoundingClientRect();
+            const x = (rect.left + rect.width / 2) / window.innerWidth;
+            const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+            confetti({
+                particleCount: 35,
+                spread: 70,
+                origin: { x: x, y: y },
+                colors: ['#ff007f', '#00f3ff', '#ffd700', '#ffffff']
+            });
+
+            balloon.style.transform = 'scale(1.4)';
+            balloon.style.opacity = '0';
+            balloon.style.transition = 'all 0.2s ease-out';
+            
+            setTimeout(() => {
+                balloon.remove();
+            }, 200);
+        }
+
+        // Audio Decryption Sequence
+        function initiateHackerAudio() {
+            const audio = document.getElementById('secretAudio');
+            const consoleLog = document.getElementById('consoleLog');
+            const playBtn = document.getElementById('playBtn');
+            const visualizer = document.getElementById('visualizer');
+
+            playBtn.style.display = 'none';
+            consoleLog.innerHTML = '> INITIATING QUANTUM DECRYPTION...';
+
+            let logs = [
+                '> BYPASSING FIREWALL... [SUCCESS]',
+                '> DECRYPTING AUDIO STREAM... [88%]',
+                '> AUDIO STREAM DECRYPTED! PLAYING VOICE NOTE...'
+            ];
+
+            let index = 0;
+            const logInterval = setInterval(() => {
+                if (index < logs.length) {
+                    consoleLog.innerHTML = logs[index];
+                    index++;
+                } else {
+                    clearInterval(logInterval);
+                    visualizer.style.display = 'flex';
+                    audio.play().catch(err => {
+                        consoleLog.innerHTML = '> ERROR: AUDIO FILE NOT FOUND IN REPOSITORY.';
+                        consoleLog.style.color = '#ff0055';
+                    });
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
